@@ -20,7 +20,7 @@ p { margin: 0 0 10px; }
 .dau { display: flex; gap: 14px; align-items: center; margin-bottom: 20px; }
 .dau img { width: 60px; height: 60px; object-fit: contain; } .dau p { margin: 0; font-size: 15px; }
 [hidden] { display: none !important; }
-fieldset { border: 1px solid var(--vien); border-radius: 10px; background: #fff; margin: 0 0 16px; padding: 16px; min-width: 0; }
+fieldset { border: 1px solid var(--vien); border-radius: 10px; background: #fff; margin: 0 0 16px; padding: 16px; min-width: 0; scroll-margin-top: 60px; }
 legend { float: left; width: 100%; padding: 0; margin-bottom: 10px; } legend + * { clear: both; }
 legend b, .ten b { color: var(--xanh); }
 .hoi { display: block; font-weight: 600; margin-top: 6px; }
@@ -48,7 +48,7 @@ dialog { border: 0; border-radius: 12px; padding: 22px; max-width: 440px; width:
 <body>
 <div class="thanh" id="thanh" hidden><div><span id="gio" role="timer"></span><span id="dem"></span></div></div>
 <main>
-  <div class="dau"><img src="logo.webp" alt="Logo CLB Ngoại khoa Trưng Vương"><div><h1>Lượng giá Combo 01</h1><p>CLB Ngoại khoa Trưng Vương · Chủ nhật 27/12/2026</p></div></div>
+  <div class="dau"><img src="logo.webp" alt="Logo CLB Ngoại khoa Trưng Vương"><div><h1>Lượng giá Combo 01</h1><p>CLB Ngoại khoa Trưng Vương<br>Chủ nhật 27/12/2026</p></div></div>
   <div class="bao" id="bao" role="status" hidden></div>
 
   <form id="vao">
@@ -83,6 +83,8 @@ try { bai = JSON.parse(localStorage.getItem(KHO)) || bai; } catch (e) { /* máy 
 if (!bai.id) bai.id = Array.from(crypto.getRandomValues(new Uint8Array(10)), b => b.toString(16).padStart(2, '0')).join('');
 const giu = () => { try { localStorage.setItem(KHO, JSON.stringify(bai)); } catch (e) { /* như trên */ } };
 
+// Số và đơn vị không tách sang hai dòng.
+const gon = s => s.replace(/(\d) (?=(?:tuổi|kg|cm|mm|mL|mg|g|kPa|U|G|mmol|mIU|mmHg|người|tuần|tháng|năm|mũi|lần|liều|lon|phút)(?![\p{L}]))/gu, '$1\u00a0').replace(/(BMI|ALT|AST|FIB-4|LDL-C|HDL-C|eGFR|CK) (?=\d)/g, '$1\u00a0');
 let lech = 0, dong = 0, de = null, dangGui = false, nhip = 0;
 const nay = () => Date.now() + lech;
 const hhmm = t => new Date(t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
@@ -154,10 +156,10 @@ function veDe() {
   const f = $('lam'); f.replaceChildren();
   const phan = (chu, dan) => f.append(tao('h2', '', chu), tao('p', '', dan));
   const cau = c => {
-    if (c.so === 18) { const d = tao('div', 'chung'); d.append(tao('b', '', 'Dùng cho câu 18 và 19. '), c.chung); f.append(d); }
+    if (c.so === 18) { const d = tao('div', 'chung'); d.append(tao('b', '', 'Dùng cho câu 18 và 19. '), gon(c.chung)); f.append(d); }
     const b = tao('fieldset'), l = tao('legend'); b.id = 'c' + c.so;
-    l.append(tao('b', '', 'Câu ' + c.so + '. '), c.tinh, tao('span', 'hoi', c.hoi)); b.append(l);
-    const n = tao('div'); nhomChon(n, 'q' + c.so, c.pa.map((p, i) => ['ABCD'[i], 'ABCD'[i] + '. ' + p]), bai.tl[c.so], v => ghi(c.so, v));
+    l.append(tao('b', '', 'Câu ' + c.so + '. '), gon(c.tinh), tao('span', 'hoi', gon(c.hoi))); b.append(l);
+    const n = tao('div'); nhomChon(n, 'q' + c.so, c.pa.map((p, i) => ['ABCD'[i], 'ABCD'[i] + '. ' + gon(p)]), bai.tl[c.so], v => ghi(c.so, v));
     b.append(n); f.append(b);
   };
   const ct = tao('details'); ct.append(tao('summary', '', 'Công thức được dùng'), ...de.congThuc.map(x => tao('p', '', x))); f.append(ct);
@@ -166,7 +168,7 @@ function veDe() {
   phan('Phần 2. Viết câu tiếng Anh', 'Câu 11–15, khoảng 10 phút. Năm câu nói về cùng một người bệnh. Viết câu tiếng Anh hoàn chỉnh, có chủ ngữ và động từ, đủ ý. Không cần dịch từng chữ; được tách thành nhiều câu ngắn.');
   de.anh.forEach(a => {
     const b = tao('fieldset'), l = tao('legend'), t = tao('textarea'), nhan = tao('label'); b.id = 'c' + a.so;
-    nhan.htmlFor = t.id = 't' + a.so; nhan.append(tao('b', '', 'Câu ' + a.so + '. '), a.viet); l.append(nhan);
+    nhan.htmlFor = t.id = 't' + a.so; nhan.append(tao('b', '', 'Câu ' + a.so + '. '), gon(a.viet)); l.append(nhan);
     t.lang = 'en'; t.maxLength = 1000; t.spellcheck = false; t.setAttribute('autocorrect', 'off'); t.autocomplete = 'off'; t.value = bai.tl[a.so] || ''; t.oninput = () => ghi(a.so, t.value);
     b.append(l, t); f.append(b);
   });
