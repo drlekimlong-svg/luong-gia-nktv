@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Lượng giá Combo 01 · CLB Ngoại khoa Trưng Vương</title>
+<link rel="icon" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600&family=Playfair+Display:wght@700&display=swap">
+<style>
+:root { --xanh: #1D5C42; --muc: #17231E; --vien: #D5DCD8; --nen: #F5F6F4; --do: #A32A1C; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--nen); color: var(--muc); font: 17px/1.6 "Be Vietnam Pro", system-ui, sans-serif; }
+main { max-width: 720px; margin: 0 auto; padding: 20px 16px 48px; }
+h1, h2 { font-family: "Playfair Display", Georgia, serif; font-variant-numeric: lining-nums; color: var(--xanh); line-height: 1.25; text-wrap: balance; }
+h1 { font-size: 30px; margin: 0; } h2 { font-size: 23px; margin: 40px 0 4px; }
+p { margin: 0 0 10px; }
+.dau { display: flex; gap: 14px; align-items: center; margin-bottom: 20px; }
+.dau img { width: 60px; height: 60px; object-fit: contain; } .dau p { margin: 0; font-size: 15px; }
+[hidden] { display: none !important; }
+fieldset { border: 1px solid var(--vien); border-radius: 10px; background: #fff; margin: 0 0 16px; padding: 16px; min-width: 0; }
+legend { float: left; width: 100%; padding: 0; margin-bottom: 10px; } legend + * { clear: both; }
+legend b, .ten b { color: var(--xanh); }
+.hoi { display: block; font-weight: 600; margin-top: 6px; }
+label.o { display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px; min-height: 46px; border: 1px solid var(--vien); border-radius: 8px; margin-top: 8px; cursor: pointer; }
+label.o:has(:checked) { border-color: var(--xanh); background: #E8F0EB; }
+label.o:has(:focus-visible), input:focus-visible, textarea:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid #E0A526; outline-offset: 2px; }
+input[type=radio] { width: 20px; height: 20px; margin: 3px 0 0; flex: none; accent-color: var(--xanh); }
+.luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; } .luoi label.o { margin: 0; }
+input[type=text], textarea { width: 100%; font: inherit; color: inherit; padding: 10px 12px; border: 1px solid #8D9A93; border-radius: 8px; background: #fff; }
+textarea { min-height: 96px; resize: vertical; }
+button { font: inherit; font-weight: 600; color: #fff; background: var(--xanh); border: 0; border-radius: 8px; padding: 13px 22px; min-height: 48px; cursor: pointer; }
+button.phu { background: #fff; color: var(--xanh); border: 1px solid var(--xanh); }
+button:disabled { opacity: .55; cursor: default; }
+.thanh { position: sticky; top: 0; z-index: 2; background: var(--xanh); color: #fff; }
+.thanh div { max-width: 720px; margin: 0 auto; padding: 9px 16px; display: flex; justify-content: space-between; gap: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.thanh.gap { background: var(--do); }
+.bao { border-left: 4px solid var(--xanh); background: #fff; padding: 12px 14px; margin: 0 0 16px; } .bao.loi { border-color: var(--do); }
+.chung { border-left: 4px solid var(--xanh); padding: 2px 0 2px 12px; margin: 0 0 14px; }
+details { background: #fff; border: 1px solid var(--vien); border-radius: 10px; padding: 10px 16px; margin: 12px 0 16px; } summary { cursor: pointer; font-weight: 600; min-height: 28px; } details p { margin: 6px 0 0; font-size: 16px; }
+.dem { font: 700 44px/1.2 "Playfair Display", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; color: var(--xanh); margin: 4px 0; }
+.nut { display: flex; flex-wrap: wrap; gap: 10px; }
+dialog { border: 0; border-radius: 12px; padding: 22px; max-width: 440px; width: calc(100% - 32px); color: inherit; } dialog::backdrop { background: rgba(23, 35, 30, .55); }
+</style>
+</head>
+<body>
+<div class="thanh" id="thanh" hidden><div><span id="gio" role="timer"></span><span id="dem"></span></div></div>
+<main>
+  <div class="dau"><img src="logo.webp" alt="Logo CLB Ngoại khoa Trưng Vương"><div><h1>Lượng giá Combo 01</h1><p>CLB Ngoại khoa Trưng Vương · Chủ nhật 27/12/2026</p></div></div>
+  <div class="bao" id="bao" role="status" hidden></div>
+
+  <form id="vao">
+    <p>25 câu, 45 phút, từ 14:05 đến 14:50. Bạn làm một mình, không dùng AI, không tìm trên mạng, không mở tài liệu. Máy tính bấm số trong điện thoại thì được dùng.</p>
+    <p>Hết giờ, trang tự gửi bài. Câu trả lời được giữ trên máy bạn, lỡ tắt trang thì mở lại bằng đúng máy và trình duyệt này để làm tiếp.</p>
+    <fieldset><legend class="ten"><b><label for="ten">Họ và tên</label></b></legend><input type="text" id="ten" autocomplete="name" maxlength="80" required></fieldset>
+    <fieldset><legend class="ten"><b>Nhà</b></legend><div class="luoi" id="nha"></div></fieldset>
+    <fieldset><legend class="ten"><b>Cấp</b></legend><div class="luoi" id="cap"></div></fieldset>
+    <button id="nutVao">Vào làm bài</button>
+  </form>
+
+  <section id="cho" hidden><p id="chao"></p><p>Đề mở lúc <b id="gioMo"></b>. Bạn cứ để trang này mở, đề tự hiện khi tới giờ.</p><p class="dem" id="demCho" role="timer"></p><button class="phu" id="suaTen">Sửa họ tên, nhà, cấp</button></section>
+
+  <form id="lam" hidden></form>
+
+  <section id="xong" hidden><h2 id="xongTieuDe">Đã nhận bài của bạn</h2><p id="xongChu"></p><div class="nut" id="xongNut"></div></section>
+</main>
+<dialog id="hoi" aria-labelledby="hoiChu"><p id="hoiChu"></p><div class="nut"><button id="hoiGui">Gửi bài</button><button class="phu" id="hoiLai">Làm tiếp</button></div></dialog>
+
+<script>
+'use strict';
+const MAY_CHU = 'https://script.google.com/macros/s/AKfycbwY5UoOg3_ijhZkZzW66TxuN3ybwXD8uXi4TrKiJpJgbw7OOQ50blydQ0L6v2ceEwbk/exec';
+const NHA = ['Seiryu', 'Suzaku', 'Byakko', 'Genbu', 'Kirin', 'Yin-Yang Kois'], CAP = ['Junior', 'Senior', 'Ban cố vấn'];
+const thu = new URLSearchParams(location.search).get('thu') || '';
+const KHO = thu ? 'lg1-thu' : 'lg1';
+const $ = id => document.getElementById(id);
+const cho = ms => new Promise(r => setTimeout(r, ms));
+const tao = (the, lop, chu) => { const e = document.createElement(the); if (lop) e.className = lop; if (chu) e.textContent = chu; return e; };
+
+let bai = { tl: {} };
+try { bai = JSON.parse(localStorage.getItem(KHO)) || bai; } catch (e) { /* máy chặn lưu trữ thì vẫn làm bài được */ }
+if (!bai.id) bai.id = Array.from(crypto.getRandomValues(new Uint8Array(10)), b => b.toString(16).padStart(2, '0')).join('');
+const giu = () => { try { localStorage.setItem(KHO, JSON.stringify(bai)); } catch (e) { /* như trên */ } };
+
+let lech = 0, dong = 0, de = null, dangGui = false, nhip = 0;
+const nay = () => Date.now() + lech;
+const hhmm = t => new Date(t).toLocaleTimeString('vi-VN', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Ho_Chi_Minh' });
+const phutGiay = ms => { const s = Math.max(0, Math.ceil(ms / 1000)), g = Math.floor(s / 3600); return (g ? g + ':' : '') + String(Math.floor(s / 60) % 60).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
+
+function hien(id) { for (const k of ['vao', 'cho', 'lam', 'xong']) $(k).hidden = k !== id; $('thanh').hidden = id !== 'lam'; }
+function bao(chu, loi) { $('bao').hidden = !chu; $('bao').textContent = chu || ''; $('bao').classList.toggle('loi', !!loi); }
+
+// Máy chủ Google chỉ chạy một số lượt cùng lúc, nên lỗi mạng hoặc bận thì chờ ngẫu nhiên rồi gọi lại tới khi được.
+async function goi(y, khiLoi) {
+  for (let lan = 1; ; lan++) {
+    try {
+      const r = await fetch(MAY_CHU, { method: 'POST', body: JSON.stringify({ ...y, thu }), signal: AbortSignal.timeout(40000) });
+      const o = await r.json();
+      if (!o.thuLai) return o;
+    } catch (e) { /* gọi lại ở dưới */ }
+    if (khiLoi) khiLoi(lan);
+    await cho(Math.min(15000, 1500 * lan) * (0.5 + Math.random()));
+  }
+}
+
+function nhomChon(goc, ten, ds, dangChon, khiChon) {
+  ds.forEach(([gt, chu]) => {
+    const l = tao('label', 'o'), i = tao('input'); i.type = 'radio'; i.name = ten; i.value = gt; i.required = goc.id === 'nha' || goc.id === 'cap'; i.checked = dangChon === gt;
+    i.onchange = () => khiChon(gt); l.append(i, tao('span', '', chu)); goc.append(l);
+  });
+}
+
+// ---------- Vào bài
+$('ten').value = bai.ten || '';
+nhomChon($('nha'), 'nha', NHA.map(x => [x, x]), bai.nha, v => { bai.nha = v; });
+nhomChon($('cap'), 'cap', CAP.map(x => [x, x]), bai.cap, v => { bai.cap = v; });
+$('vao').onsubmit = e => {
+  e.preventDefault(); bai.ten = $('ten').value.trim().replace(/\s+/g, ' ');
+  if (bai.ten.length < 2) { bao('Bạn ghi đủ họ và tên.', true); $('ten').focus(); return; }
+  bai.vao = true; giu(); layDe();
+};
+$('suaTen').onclick = () => { bai.vao = false; clearInterval(nhip); hien('vao'); };
+
+async function layDe() {
+  $('nutVao').disabled = true; bao('Đang kết nối…');
+  const o = await goi({ viec: 'mo' }, () => bao('Mạng chậm hoặc nhiều bạn vào cùng lúc, trang đang thử lại. Bạn cứ chờ.', true));
+  $('nutVao').disabled = false;
+  if (!bai.vao) return bao('');
+  if (!o.ok) return bao(o.loi, true);
+  lech = o.nay - Date.now(); dong = o.dong; bao(o.thu ? 'Bản xem thử của Ban cố vấn: đề mở ngay, bài gửi nằm riêng ở trang BAI_THU.' : '');
+  if (o.tt === 'mo') { de = o.de; bai.batDau = true; giu(); return veDe(); }
+  if (o.tt === 'dong') {
+    if (bai.batDau) return gui();
+    bai.vao = false; hien('vao'); return bao('Bài lượng giá đã đóng lúc ' + hhmm(o.dong) + '. Bạn báo Ban cố vấn nếu chưa được làm.', true);
+  }
+  hien('cho'); $('chao').textContent = bai.ten + ' · ' + bai.nha + ' · ' + bai.cap; $('gioMo').textContent = hhmm(o.mo);
+  // Rải lượt gọi trong 6 giây đầu; mỗi phút hỏi lại một lần vì Ban cố vấn có thể đổi giờ.
+  const luc = o.mo + Math.random() * 6000, hoiLai = nay() + 55000 + Math.random() * 15000;
+  clearInterval(nhip);
+  nhip = setInterval(() => {
+    const con = o.mo - nay(); $('demCho').textContent = con > 0 ? phutGiay(con) : 'Đang mở đề…';
+    if (nay() >= luc || (con > 20000 && nay() >= hoiLai)) { clearInterval(nhip); layDe(); }
+  }, 250);
+}
+
+// ---------- Làm bài
+const soCau = () => [...de.cau.map(c => c.so), ...de.anh.map(c => c.so)].sort((a, b) => a - b);
+const conTrong = () => soCau().filter(s => !(bai.tl[s] || '').trim());
+function ghi(so, v) { bai.tl[so] = v; giu(); capNhat(); }
+function capNhat() { $('dem').textContent = 'Đã làm ' + (25 - conTrong().length) + '/25'; }
+
+function veDe() {
+  const f = $('lam'); f.replaceChildren();
+  const phan = (chu, dan) => f.append(tao('h2', '', chu), tao('p', '', dan));
+  const cau = c => {
+    if (c.so === 18) { const d = tao('div', 'chung'); d.append(tao('b', '', 'Dùng cho câu 18 và 19. '), c.chung); f.append(d); }
+    const b = tao('fieldset'), l = tao('legend'); b.id = 'c' + c.so;
+    l.append(tao('b', '', 'Câu ' + c.so + '. '), c.tinh, tao('span', 'hoi', c.hoi)); b.append(l);
+    const n = tao('div'); nhomChon(n, 'q' + c.so, c.pa.map((p, i) => ['ABCD'[i], 'ABCD'[i] + '. ' + p]), bai.tl[c.so], v => ghi(c.so, v));
+    b.append(n); f.append(b);
+  };
+  const ct = tao('details'); ct.append(tao('summary', '', 'Công thức được dùng'), ...de.congThuc.map(x => tao('p', '', x))); f.append(ct);
+  phan('Phần 1. Tình huống lâm sàng', 'Câu 1–10, khoảng 20 phút. Mỗi câu một người bệnh, chọn một phương án đúng nhất.');
+  de.cau.filter(c => c.phan === 1).forEach(cau);
+  phan('Phần 2. Viết câu tiếng Anh', 'Câu 11–15, khoảng 10 phút. Năm câu nói về cùng một người bệnh. Viết câu tiếng Anh hoàn chỉnh, có chủ ngữ và động từ, đủ ý. Không cần dịch từng chữ; được tách thành nhiều câu ngắn.');
+  de.anh.forEach(a => {
+    const b = tao('fieldset'), l = tao('legend'), t = tao('textarea'), nhan = tao('label'); b.id = 'c' + a.so;
+    nhan.htmlFor = t.id = 't' + a.so; nhan.append(tao('b', '', 'Câu ' + a.so + '. '), a.viet); l.append(nhan);
+    t.lang = 'en'; t.maxLength = 1000; t.spellcheck = false; t.setAttribute('autocorrect', 'off'); t.autocomplete = 'off'; t.value = bai.tl[a.so] || ''; t.oninput = () => ghi(a.so, t.value);
+    b.append(l, t); f.append(b);
+  });
+  phan('Phần 3. Thống kê', 'Câu 16–25, khoảng 15 phút. Chọn một phương án đúng nhất.');
+  de.cau.filter(c => c.phan === 3).forEach(cau);
+  f.append(tao('button', '', 'Gửi bài'));
+  hien('lam'); capNhat(); scrollTo(0, 0);
+  clearInterval(nhip); nhip = setInterval(chayGio, 500); chayGio();
+}
+
+function chayGio() {
+  const con = dong - nay(); $('gio').textContent = 'Còn ' + phutGiay(con); $('thanh').classList.toggle('gap', con < 5 * 60000);
+  if (con <= 0) { clearInterval(nhip); hetGio(); }
+}
+
+async function hetGio() {
+  if (thu) return gui();
+  // Ban cố vấn có thể đã cho thêm giờ, nên hỏi lại một lần trước khi gửi.
+  bao('Hết giờ, đang gửi bài…'); await cho(Math.random() * 8000);
+  if (dangGui || bai.nhan) return;
+  const o = await goi({ viec: 'mo' });
+  if (dangGui || bai.nhan) return;
+  if (o.ok && o.tt === 'mo') { lech = o.nay - Date.now(); dong = o.dong; bao('Ban cố vấn cho thêm giờ, đến ' + hhmm(dong) + '.'); nhip = setInterval(chayGio, 500); return; }
+  gui();
+}
+
+$('lam').onsubmit = e => {
+  e.preventDefault(); const t = conTrong();
+  $('hoiChu').textContent = (t.length ? 'Bạn còn ' + t.length + ' câu chưa làm: câu ' + t.join(', ') + '. ' : 'Bạn đã làm đủ 25 câu. ') + 'Gửi rồi thì không sửa được nữa.';
+  $('hoi').showModal();
+};
+$('hoiLai').onclick = () => { $('hoi').close(); const t = conTrong()[0]; if (t) $('c' + t).scrollIntoView({ block: 'center' }); };
+$('hoiGui').onclick = () => { $('hoi').close(); gui(); };
+
+async function gui() {
+  if (dangGui || bai.nhan) return;
+  dangGui = true; clearInterval(nhip); if ($('hoi').open) $('hoi').close(); bao('');
+  hien('xong'); scrollTo(0, 0); $('xongNut').replaceChildren(); $('xongTieuDe').textContent = 'Đang gửi bài…'; $('xongChu').textContent = 'Bạn giữ trang này mở tới khi thấy dòng “Đã nhận bài của bạn”.';
+  const o = await goi({ viec: 'gui', id: bai.id, ten: bai.ten, nha: bai.nha, cap: bai.cap, tl: bai.tl },
+    lan => { $('xongChu').textContent = 'Chưa gửi được, trang đang tự gửi lại (lần ' + (lan + 1) + '). Bài vẫn còn trên máy bạn, đừng đóng trang.'; });
+  dangGui = false;
+  if (!o.ok) { $('xongTieuDe').textContent = 'Chưa gửi được bài'; $('xongChu').textContent = o.loi; nut('Gửi lại', gui); return; }
+  bai.nhan = o.luc; giu(); veXong();
+}
+function nut(chu, viec) { const b = tao('button', 'phu', chu); b.onclick = viec; $('xongNut').replaceChildren(b); }
+function veXong() {
+  hien('xong'); $('xongTieuDe').textContent = 'Đã nhận bài của bạn'; $('xongChu').textContent = bai.ten + ' · ' + bai.nha + ' · lúc ' + bai.nhan + '. Ban cố vấn chấm phần tiếng Anh rồi báo kết quả sau. Bạn có thể đóng trang.';
+  if (thu) nut('Làm lại bản xem thử', () => { localStorage.removeItem(KHO); location.reload(); });
+}
+
+addEventListener('beforeunload', e => { if (dangGui) e.preventDefault(); });
+if (bai.nhan) veXong(); else if (bai.vao) layDe();
+</script>
+</body>
+</html>
